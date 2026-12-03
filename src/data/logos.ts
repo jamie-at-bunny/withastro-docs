@@ -21,6 +21,7 @@ export const logos = LogoCheck({
 	azion: { file: 'azion.svg', padding: '.1875em' },
 	buddy: { file: 'buddy.svg', padding: '.1625em' },
 	builderio: { file: 'builderio.svg', padding: '.25em' },
+	bunny: { file: 'bunny.svg', padding: '.15em' },
 	buttercms: { file: 'buttercms.svg', padding: '.1875em' },
 	caisy: { file: 'caisy.svg', padding: '.05em' },
 	cleavr: { file: 'cleavr.svg', padding: '0.125em 0.125em 0.1375em' },

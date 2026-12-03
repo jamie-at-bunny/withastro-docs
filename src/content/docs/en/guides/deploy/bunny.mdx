@@ -1,0 +1,73 @@
+---
+title: Deploy your Astro Site to bunny.net
+description: How to deploy your Astro site to the web on bunny.net.
+sidebar:
+  label: bunny.net
+type: deploy
+logo: bunny
+supports: ['static']
+i18nReady: true
+---
+import { Steps } from '@astrojs/starlight/components';
+
+You can deploy your Astro project to [bunny.net](https://bunny.net/), a global content delivery platform. Your static site is uploaded to Bunny Storage and served through a Bunny CDN Pull Zone.
+
+## How to deploy
+
+You can deploy with the Bunny CLI, or by uploading your build output in the bunny.net dashboard.
+
+### Bunny CLI
+
+<Steps>
+1. Install [the Bunny CLI](https://bunny.net/docs/cli/installation) and log in.
+
+    ```shell
+    curl -fsSL https://cli.bunny.net/install.sh | sh
+    bunny login
+    ```
+
+2. Create a site from your project's root directory.
+
+    ```shell
+    bunny sites create my-site
+    ```
+
+    The CLI creates a Storage Zone for your files and a Pull Zone to serve them, then links your project to the new site.
+
+3. Build and deploy your site.
+
+    ```shell
+    bunny sites deploy --build
+    ```
+
+    The CLI runs `npm run build`, uploads `dist/`, and prints your site's `b-cdn.net` URL.
+</Steps>
+
+To deploy on every push to `main`, run `bunny sites ci init`. This writes a GitHub Actions workflow that needs your bunny.net API key as a `BUNNYNET_API_KEY` repository secret.
+
+### bunny.net dashboard
+
+<Steps>
+1. Build your Astro site from your project's root directory.
+
+    ```shell
+    npm run build
+    ```
+
+2. In the [bunny.net dashboard](https://dash.bunny.net), go to **Storage** and add a Storage Zone.
+
+3. Open the Storage Zone's file manager and upload the contents of `dist/` to the root of the zone.
+
+4. Go to **CDN** and add a Pull Zone. Set **Origin Type** to **Storage Zone** and select the zone you created.
+</Steps>
+
+Your site is live at `https://<pull-zone-name>.b-cdn.net`.
+
+## Optimizing images
+
+[Bunny Optimizer](https://bunny.net/optimizer/) can resize and convert your images at the edge instead of at build time. Turn on Optimizer and its **Dynamic Image API** for your Pull Zone, then add [`@bunny.net/astro-optimizer`](https://github.com/jamie-at-bunny/optimizer-adapters/tree/main/packages/astro-optimizer) to route Astro's `<Image />` and `<Picture />` components through it.
+
+## Official Resources
+
+- [Deploy Astro to Bunny Storage](https://bunny.net/docs/storage/static-site-hosting/astro)
+- [Deploy an Astro server to Magic Containers](https://bunny.net/docs/magic-containers/guides/astro)
